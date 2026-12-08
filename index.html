@@ -7,10 +7,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* --- Стили --- */
+        /* --- БАЗА --- */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-        body { background-color: #F2F5F8; color: #1A1A1A; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh;}
+        body { background-color: #F2F5F8; color: #1A1A1A; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
         a { text-decoration: none; color: inherit; }
+
+        /* --- 1. ЭКРАН ВХОДА --- */
         #login-screen { display: flex; min-height: 100vh; width: 100%; flex-direction: column; background: #fff; position: fixed; top: 0; left: 0; z-index: 5000;}
         @media(min-width: 900px) { #login-screen { flex-direction: row; } }
         .login-left { background: linear-gradient(135deg, #0077C8 0%, #1565C0 100%); color: white; padding: 60px 40px; display: flex; flex-direction: column; flex: 1.2; }
@@ -22,36 +24,56 @@
         .login-card h2 { font-size: 32px; margin-bottom: 25px; font-weight: 700; }
         .btn-login { width: 100%; padding: 16px; background-color: #005A9E; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 15px; }
         .help-text { font-size: 15px; color: #005A9E; display: block; cursor: pointer; }
+        
+        /* --- 2. ЗАГРУЗКА --- */
         #white-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: #FFFFFF; z-index: 6000; display: none; flex-direction: column; align-items: center; justify-content: center;}
         .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #005A9E; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 15px;}
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- 3. ПРИЛОЖЕНИЕ --- */
         #app-screen { display: none; flex-direction: column; flex: 1; background: #F2F5F8; }
+        
+        /* Верхняя шапка */
         .top-nav { background: white; padding: 0 20px; display: flex; align-items: center; border-bottom: 1px solid #E0E0E0; height: 56px; justify-content: space-between; position: relative; z-index: 100; }
         .top-nav-left { display: flex; align-items: center; gap: 25px; }
         .logo-small { font-weight: 900; font-size: 22px; color: #1A1A1A; letter-spacing: 0.5px;}
+        
         .nav-links { display: none; gap: 20px; font-size: 14px; font-weight: 500; color: #444; }
         @media(min-width: 900px) { .nav-links { display: flex; } }
         .nav-links div { cursor: pointer; padding: 16px 0; display: flex; align-items: center; gap: 6px; color: #555;}
         .nav-links div.active { color: #005A9E; font-weight: 600; }
+        
         .top-nav-right { display: flex; align-items: center; gap: 15px; position: relative; }
         .icon-btn { background: none; border: none; font-size: 18px; color: #555; cursor: pointer; position: relative; padding: 5px; outline: none;}
         .badge { position: absolute; top: 0; right: 0; background: #E53935; color: white; font-size: 10px; border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
         .user-pill { background: #FF9800; color: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; transition: 0.2s; }
+        .user-pill:active { transform: scale(0.95); }
+
+        /* Меню 5 Дневник */
         .sub-nav { background: white; padding: 10px 20px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #E0E0E0; }
         .class-badge { background: #9C27B0; color: white; font-weight: 900; font-size: 18px; padding: 5px 12px; border-radius: 6px; }
         .sub-nav-title { font-weight: 800; font-size: 18px; margin-right: 10px; }
         .sub-nav-links { display: flex; gap: 5px; font-size: 14px; font-weight: 600; color: #555; overflow-x: auto;}
         .sub-nav-links .nav-item { cursor: pointer; padding: 8px 16px; border-radius: 8px; white-space: nowrap; transition: 0.2s; }
         .sub-nav-links .nav-item.active { color: #1A1A1A; background: #F2F5F8; }
+
+        /* Контентная часть */
         .main-container { max-width: 1200px; margin: 15px auto; padding: 0 15px; width: 100%; display: flex; gap: 25px; align-items: flex-start; flex: 1;}
+        
+        /* --- ЛЕВОЕ МЕНЮ (САЙДБАР) --- */
         .sidebar { width: 220px; display: none; flex-direction: column; gap: 5px; flex-shrink: 0; }
         @media(min-width: 900px) { .sidebar { display: flex; } }
         .sidebar-header { font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase; margin-bottom: 10px; padding-left: 15px; display: flex; justify-content: space-between; align-items: center;}
         .sidebar-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #333; cursor: pointer; }
         .sidebar-item.active { background: #E3E8ED; font-weight: 600; color: #1A1A1A; }
         .sidebar-item i { color: #666; width: 16px; font-size: 16px;}
+
+        /* --- ОБЩИЕ СТИЛИ --- */
         .content-area { flex: 1; width: 100%; }
         .page-title { font-size: 22px; font-weight: 800; }
+        
+        /* --- РАСПИСАНИЕ --- */
         .schedule-wrapper { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
         .sch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .date-controls { display: flex; align-items: center; gap: 15px; }
@@ -61,6 +83,7 @@
         .view-tabs span { cursor: pointer; padding-bottom: 4px; }
         .view-tabs span.active { color: #005A9E; border-bottom: 2px solid #005A9E; }
         .btn-create { background: #4A6CE6; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;}
+        
         .days-slider { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EEE; border-bottom: 1px solid #EEE; padding: 15px 0; margin-bottom: 15px; }
         .day-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 15px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
         .day-item .d-name { font-size: 13px; color: #666; }
@@ -68,10 +91,13 @@
         .day-item.active { border-color: #005A9E; background: #F8FBFF;}
         .day-item.active .d-name, .day-item.active .d-num { color: #005A9E; }
         .day-item.weekend .d-name, .day-item.weekend .d-num { color: #E53935; }
+        
         .timeline-toggle { display: flex; justify-content: flex-end; align-items: center; gap: 10px; font-size: 14px; color: #555; margin-bottom: 20px;}
         .toggle-switch { width: 36px; height: 20px; background: #E0E0E0; border-radius: 10px; position: relative; cursor: pointer; }
         .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; }
-        .lesson-card { background: #FFFFFF; border: 1px solid #EAEAEA; border-left: 6px solid #CFD8DC; border-radius: 8px; padding: 20px; margin-bottom: 15px; position: relative; box-shadow: 0 1px 2px rgba(0,0,0,0.02); cursor: pointer; }
+
+        .lesson-card { background: #FFFFFF; border: 1px solid #EAEAEA; border-left: 6px solid #CFD8DC; border-radius: 8px; padding: 20px; margin-bottom: 15px; position: relative; box-shadow: 0 1px 2px rgba(0,0,0,0.02); cursor: pointer; transition: 0.2s;}
+        .lesson-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .lesson-meta { font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 500;}
         .lesson-subject { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #1A1A1A; }
         .lesson-grade { position: absolute; top: 20px; right: 20px; background: #F2F5F8; font-size: 16px; font-weight: 700; padding: 10px 15px; border-radius: 8px; color: #1A1A1A;}
@@ -79,6 +105,8 @@
         .lesson-hw-text { font-size: 14px; color: #333; line-height: 1.4; }
         .badge-red { background: #E53935; color: white; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; display: inline-block; margin-bottom: 10px;}
         .break-time { text-align: left; padding: 15px 10px; font-size: 13px; color: #888; display: flex; justify-content: space-between; align-items: center; margin: 0;}
+
+        /* --- ДОМАШНИЕ ЗАДАНИЯ --- */
         .hw-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .hw-tabs { display: flex; gap: 20px; font-size: 14px; font-weight: 600; align-items: center;}
         .hw-tabs span { cursor: pointer; color: #666; padding-bottom: 4px;}
@@ -86,11 +114,13 @@
         .filter-btn { border: 1px solid #E0E0E0; background: white; padding: 8px; border-radius: 8px; cursor: pointer; color: #555;}
         .hw-date-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 15px; margin-top: 10px;}
         .hw-date-row span { color: #888; font-weight: 500; font-size: 13px;}
+        
         .hw-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; display: flex; gap: 20px; align-items: flex-start; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #EAEAEA; cursor: pointer; transition: 0.2s;}
         .hw-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .hw-card-left { width: 140px; flex-shrink: 0; }
         .hw-card-subject { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
         .hw-card-time { font-size: 13px; color: #888; }
+        
         .hw-task-row { display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start; }
         .hw-task-row:last-child { margin-bottom: 0; }
         .hw-checkbox { width: 22px; height: 22px; border: 2px solid #CFD8DC; border-radius: 4px; margin-top: 2px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;}
@@ -101,6 +131,8 @@
         .hw-task-text { font-size: 14px; color: #333; line-height: 1.4; }
         .hw-material { font-size: 13px; color: #E65100; font-weight: 500; display: block; margin-top: 5px;}
         .hw-arrow { color: #B0BEC5; margin-top: 2px;}
+
+        /* --- ДЕТАЛЬНЫЙ ПРОСМОТР ДЗ --- */
         .hw-detail-container { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #EAEAEA; width: 100%;}
         .back-link { display: inline-flex; align-items: center; gap: 8px; color: #555; font-size: 14px; font-weight: 500; cursor: pointer; margin-bottom: 20px; }
         .back-link:hover { color: #005A9E; }
@@ -113,14 +145,19 @@
         .hw-detail-tabs span { padding-bottom: 10px; font-size: 15px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 2px solid transparent; }
         .hw-detail-tabs span.active { color: #005A9E; border-bottom-color: #005A9E; }
         .hw-detail-task { display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #EAEAEA; border-radius: 8px; margin-bottom: 10px; font-size: 15px; color: #1A1A1A; }
+
+        /* --- ОЦЕНКИ --- */
         .grades-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .grades-tabs { display: flex; gap: 20px; font-size: 14px; font-weight: 600; color: #666; }
         .grades-tabs span { cursor: pointer; padding-bottom: 4px; }
         .grades-tabs span.active { color: #005A9E; border-bottom: 2px solid #005A9E; }
+        .date-dropdown { border: 1px solid #E0E0E0; background: white; padding: 10px 15px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px;}
+        
         .e-notebooks { background: #FAFAFA; border-radius: 12px; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border: 1px solid #EAEAEA;}
         .e-notebooks-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px;}
         .badge-new { background: #4CAF50; color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 700;}
         .e-notebooks-link { color: #005A9E; font-size: 14px; font-weight: 500; cursor: pointer; background: #E3F2FD; padding: 8px 15px; border-radius: 8px;}
+
         .grades-list-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #EAEAEA;}
         .grades-date-title { font-size: 15px; font-weight: 700; margin-bottom: 15px; }
         .grade-item { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #F0F0F0; background: white;}
@@ -129,15 +166,26 @@
         .grade-details { flex: 1; }
         .grade-subject { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: #1A1A1A;}
         .grade-desc { font-size: 13px; color: #666; }
+        .grade-play { color: #555; cursor: pointer; padding: 10px;}
+
+        /* --- ГАЛЕРЕЯ --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;}
+        .gallery-item { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #F8F9FA; border: 1px solid #EAEAEA; box-shadow: 0 1px 3px rgba(0,0,0,0.05);}
+        .gallery-img { width: 100%; height: 180px; object-fit: cover; display: block;}
+        .gallery-caption { padding: 12px; font-size: 14px; font-weight: 600; text-align: center; color: #1A1A1A;}
+
+        /* --- ПОДВАЛ --- */
         .main-footer { background: #2E3E50; color: #A0B0C0; padding: 30px 20px; margin-top: auto; font-size: 13px; }
         .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid #445566; font-size: 12px; }
+
+        /* --- АДМИН ПАНЕЛЬ --- */
         #admin-panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.85); z-index: 7000; overflow-y: auto; color: white; padding: 20px; }
         .admin-container { max-width: 600px; margin: 0 auto; background: #1A1A1A; border-radius: 12px; padding: 25px; border: 1px solid #333; }
         .admin-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
         .admin-header h2 { font-size: 20px; color: #4CAF50; }
         .close-btn { background: #E53935; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .admin-tab { background: #2A2A2A; padding: 12px; border: none; color: white; cursor: pointer; border-radius: 6px; flex: 1; font-weight: 600; transition: 0.2s;}
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;}
+        .admin-tab { background: #2A2A2A; padding: 12px; border: none; color: white; cursor: pointer; border-radius: 6px; flex: 1; font-weight: 600; transition: 0.2s; font-size: 13px; min-width: 80px;}
         .admin-tab.active { background: #005A9E; }
         .admin-section { display: none; }
         .admin-section.active { display: block; }
@@ -145,6 +193,7 @@
         .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: #aaa; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #333; background: #0A0A0A; color: white; font-size: 14px; outline: none;}
         .submit-btn { width: 100%; padding: 14px; background: #4CAF50; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 15px;}
+
         .toggle-container { display: flex; align-items: center; justify-content: space-between; background: #0A0A0A; padding: 10px 15px; border-radius: 6px; border: 1px solid #333; margin-bottom: 15px;}
         .toggle-label { font-size: 14px; color: #ccc; }
         .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
@@ -153,9 +202,12 @@
         .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: #E53935; }
         input:checked + .slider:before { transform: translateX(22px); }
+
         .admin-list { margin-top: 20px; border-top: 1px solid #333; padding-top: 15px; max-height: 250px; overflow-y: auto; }
         .admin-list-item { display: flex; justify-content: space-between; align-items: center; background: #2A2A2A; padding: 12px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
         .delete-icon { color: #E53935; cursor: pointer; font-size: 16px; padding: 5px; transition: 0.2s;}
+        .delete-icon:hover { color: #FF5252; transform: scale(1.1); }
+        
         .sync-indicator { font-size: 12px; color: #4CAF50; display: flex; align-items: center; gap: 5px; margin-right: 10px;}
     </style>
 </head>
@@ -174,6 +226,11 @@
                 <button type="button" class="btn-login" onclick="startApp()">Войти</button>
                 <a class="help-text" href="#">Как получить доступ?</a>
             </div>
+            <div class="login-card info-card">
+                <h3>Уважаемые пользователи!</h3>
+                <p>В «Портфолио учащегося» доступны подробные результаты независимых диагностик, выполненных учениками 4-8-х и 10-х классов.</p>
+                <a href="#">Подробнее</a>
+            </div>
         </div>
     </div>
 
@@ -185,10 +242,13 @@
 
     <!-- 3. ПРИЛОЖЕНИЕ -->
     <div id="app-screen">
+        <!-- Шапка -->
         <header class="top-nav">
             <div class="top-nav-left">
                 <div class="logo-small">МЭШ</div>
-                <div class="nav-links"><div class="active"><i class="fa-solid fa-book"></i> Дневник</div></div>
+                <div class="nav-links">
+                    <div class="active"><i class="fa-solid fa-book"></i> Дневник</div>
+                </div>
             </div>
             <div class="top-nav-right">
                 <div class="sync-indicator" id="sync-indicator" title="Статус"><i class="fa-solid fa-cloud"></i></div>
@@ -200,6 +260,7 @@
             </div>
         </header>
 
+        <!-- Подменю -->
         <div class="sub-nav">
             <div class="class-badge">5</div>
             <div class="sub-nav-title">Дневник</div>
@@ -207,14 +268,17 @@
                 <div id="tab-sch" class="nav-item active" onclick="switchTab('sch')">Расписание</div>
                 <div id="tab-hw" class="nav-item" onclick="switchTab('hw')">Задания <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></div>
                 <div id="tab-gr" class="nav-item" onclick="switchTab('gr')">Оценки <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></div>
+                <div id="tab-gal" class="nav-item" onclick="switchTab('gal')">Галерея <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></div>
             </div>
         </div>
 
+        <!-- Контент -->
         <div class="main-container" id="main-content">
             <aside class="sidebar" id="sidebar"></aside>
             <main class="content-area" id="content-area"></main>
         </div>
-
+        
+        <!-- ПОДВАЛ -->
         <footer class="main-footer">
             <div class="footer-bottom">© Департамент образования и науки города Москвы</div>
         </footer>
@@ -227,12 +291,15 @@
                 <h2><i class="fa-solid fa-user-shield"></i> Админ-панель</h2>
                 <button class="close-btn" onclick="toggleAdmin()">Закрыть</button>
             </div>
+
             <div class="admin-tabs">
                 <button class="admin-tab active" onclick="switchAdminTab('sch', this)">Уроки</button>
                 <button class="admin-tab" onclick="switchAdminTab('hw', this)">ДЗ</button>
                 <button class="admin-tab" onclick="switchAdminTab('gr', this)">Оценки</button>
+                <button class="admin-tab" onclick="switchAdminTab('gal', this)">Фото</button>
             </div>
 
+            <!-- Вкладка Уроки -->
             <div id="admin-sch" class="admin-section active">
                 <div class="form-group">
                     <label>День недели</label>
@@ -244,19 +311,22 @@
                         <option value="4">Пятница</option>
                     </select>
                 </div>
-                <div class="form-group"><label>Время и номер</label><input type="text" id="sch-time" placeholder="1 урок 08:30 – 09:10"></div>
+                <div class="form-group"><label>Время и номер урока</label><input type="text" id="sch-time" placeholder="1 урок 08:30 – 09:10"></div>
                 <div class="form-group"><label>Кабинет</label><input type="text" id="sch-room" placeholder="каб. № 402"></div>
                 <div class="form-group"><label>Предмет</label><input type="text" id="sch-subject" placeholder="Русский язык"></div>
                 <div class="form-group"><label>Оценка</label><input type="number" id="sch-grade" placeholder="5"></div>
-                <div class="form-group"><label>ДЗ к уроку</label><textarea id="sch-hw" rows="2" placeholder="Упр. 265"></textarea></div>
+                <div class="form-group"><label>Домашнее задание к уроку</label><textarea id="sch-hw" rows="2" placeholder="Упр. 265"></textarea></div>
+                
                 <div class="toggle-container">
                     <span class="toggle-label">Контрольная работа</span>
                     <label class="switch"><input type="checkbox" id="sch-is-test"><span class="slider"></span></label>
                 </div>
+
                 <button class="submit-btn" onclick="addSchedule()">Добавить урок</button>
                 <div class="admin-list" id="list-sch"></div>
             </div>
 
+            <!-- Вкладка ДЗ -->
             <div id="admin-hw" class="admin-section">
                 <div class="form-group"><label>Предмет</label><input type="text" id="hw-subject" placeholder="География"></div>
                 <div class="form-group"><label>Время</label><input type="text" id="hw-time" placeholder="10:30 - 11:10"></div>
@@ -267,6 +337,7 @@
                 <div class="admin-list" id="list-hw"></div>
             </div>
 
+            <!-- Вкладка Оценки -->
             <div id="admin-gr" class="admin-section">
                 <div class="form-group"><label>Предмет</label><input type="text" id="gr-subject" placeholder="Русский язык"></div>
                 <div class="form-group"><label>Оценка (1-5)</label><input type="number" id="gr-value" placeholder="5" min="1" max="5"></div>
@@ -274,12 +345,20 @@
                 <button class="submit-btn" onclick="addGrade()">Добавить оценку</button>
                 <div class="admin-list" id="list-gr"></div>
             </div>
+
+            <!-- Вкладка Фото -->
+            <div id="admin-gal" class="admin-section">
+                <div class="form-group"><label>Ссылка на картинку (URL)</label><input type="text" id="gal-url" placeholder="https://..."></div>
+                <div class="form-group"><label>Подпись к фото</label><input type="text" id="gal-caption" placeholder="Наш класс"></div>
+                <button class="submit-btn" onclick="addGallery()">Добавить фото</button>
+                <div class="admin-list" id="list-gal"></div>
+            </div>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // ТВОИ КЛЮЧИ ИЗ SUPABASE (УЖЕ ВСТАВЛЕНЫ)
+        // ТВОИ КЛЮЧИ ИЗ SUPABASE
         // ==========================================
         const SUPABASE_URL = "https://qemrhpumbnajbmiwldvd.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_IRjjr6Iv5EJpW2HRJdlWvA_cj338R_S";
@@ -320,19 +399,27 @@
         }
 
         // --- 2. БАЗА ДАННЫХ ---
-        let db = JSON.parse(localStorage.getItem('meshDB')) || {
+        let db = JSON.parse(localStorage.getItem('meshDB_Final')) || {
             schedule: {
                 '1': [
-                    { time: '1 урок 08:30 – 09:10', room: 'каб. № 402', subject: 'Русский язык', grade: '3', hw: 'Стр. 154, упр. 265', badge: '' }
+                    { time: '1 урок 08:30 – 09:10', room: 'каб. № 402', subject: 'Русский язык', grade: '3', hw: 'Стр. 154, упр. 265', badge: '' },
+                    { time: '2 урок 09:30 – 10:10', room: 'каб. № 302', subject: 'Геометрия', grade: '', hw: '', badge: 'Контрольная работа' }
                 ]
             },
             homework: [
-                { subject: 'География', time: '10:30 - 11:10', room: 'каб. 208', desc: 'п.24-2 пересказ', material: '' }
+                { subject: 'География', time: '10:30 - 11:10', room: 'каб. 208', desc: 'п.24-2 пересказ', material: '' },
+                { subject: 'История', time: '11:20 - 12:00', room: 'каб. 407', desc: 'Выполнить ЦДЗ', material: '1 материал к ДЗ' }
             ],
             grades: [
-                { subject: 'Русский язык', value: '3', desc: 'Учебное упражнение' }
+                { subject: 'Русский язык', value: '3', desc: 'Учебное упражнение' },
+                { subject: 'Литература', value: '5', desc: 'Выразительное чтение' }
+            ],
+            gallery: [
+                { url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=400', caption: 'Наш класс' }
             ]
         };
+
+        if(!db.gallery) db.gallery = [];
 
         async function loadFromSupabase() {
             if(!isSyncEnabled) return;
@@ -340,7 +427,8 @@
             if (error) throw error;
             if (data && data.content && Object.keys(data.content).length > 0) {
                 db = data.content;
-                localStorage.setItem('meshDB', JSON.stringify(db));
+                if(!db.gallery) db.gallery = [];
+                localStorage.setItem('meshDB_Final', JSON.stringify(db));
             }
         }
 
@@ -367,22 +455,25 @@
                 .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'mesh_data', filter: 'id=eq.1' }, (payload) => {
                     if (payload.new && payload.new.content) {
                         db = payload.new.content;
-                        localStorage.setItem('meshDB', JSON.stringify(db));
+                        if(!db.gallery) db.gallery = [];
+                        localStorage.setItem('meshDB_Final', JSON.stringify(db));
                         if (document.getElementById('tab-sch').classList.contains('active')) switchTab('sch');
                         else if (document.getElementById('tab-hw').classList.contains('active')) switchTab('hw');
                         else if (document.getElementById('tab-gr').classList.contains('active')) switchTab('gr');
+                        else if (document.getElementById('tab-gal').classList.contains('active')) switchTab('gal');
                         updateAdminLists();
                     }
                 }).subscribe();
         }
 
         function saveDB() {
-            localStorage.setItem('meshDB', JSON.stringify(db));
+            localStorage.setItem('meshDB_Final', JSON.stringify(db));
             saveToSupabase(); 
             
             if (document.getElementById('tab-sch').classList.contains('active')) switchTab('sch');
             else if (document.getElementById('tab-hw').classList.contains('active')) switchTab('hw');
             else if (document.getElementById('tab-gr').classList.contains('active')) switchTab('gr');
+            else if (document.getElementById('tab-gal').classList.contains('active')) switchTab('gal');
             updateAdminLists();
         }
 
@@ -394,6 +485,7 @@
             if(tab === 'sch') document.getElementById('tab-sch').classList.add('active');
             if(tab === 'hw') document.getElementById('tab-hw').classList.add('active');
             if(tab === 'gr') document.getElementById('tab-gr').classList.add('active');
+            if(tab === 'gal') document.getElementById('tab-gal').classList.add('active');
 
             const sidebar = document.getElementById('sidebar');
             const content = document.getElementById('content-area');
@@ -417,6 +509,7 @@
                         </div>
                     </div>
                     <div class="days-slider">
+                        <i class="fa-solid fa-chevron-left" style="color:#888; cursor:pointer;"></i>
                         <div class="day-item ${cls[0]}" onclick="changeDay('0')"><span class="d-name">Пн</span><span class="d-num">7</span></div>
                         <div class="day-item ${cls[1]}" onclick="changeDay('1')"><span class="d-name">Вт</span><span class="d-num">8</span></div>
                         <div class="day-item ${cls[2]}" onclick="changeDay('2')"><span class="d-name">Ср</span><span class="d-num">9</span></div>
@@ -424,6 +517,7 @@
                         <div class="day-item ${cls[4]}" onclick="changeDay('4')"><span class="d-name">Пт</span><span class="d-num">11</span></div>
                         <div class="day-item weekend"><span class="d-name">Сб</span><span class="d-num">12</span></div>
                         <div class="day-item weekend"><span class="d-name">Вс</span><span class="d-num">13</span></div>
+                        <i class="fa-solid fa-chevron-right" style="color:#888; cursor:pointer;"></i>
                     </div>
                     <div class="timeline-toggle"><div class="toggle-switch"></div> Шкала времени</div>
                     <div id="lessons-list"></div>
@@ -449,9 +543,9 @@
                 });
             } else if (tab === 'hw') {
                 sidebar.style.display = 'flex';
-                sidebar.innerHTML = `<div class="sidebar-header">ЗАДАНИЯ</div><div class="sidebar-item active"><i class="fa-regular fa-circle-check"></i> Домашние задания</div>`;
+                sidebar.innerHTML = `<div class="sidebar-header">ЗАДАНИЯ <i class="fa-solid fa-bars"></i></div><div class="sidebar-item active"><i class="fa-regular fa-circle-check"></i> Домашние задания</div>`;
                 content.innerHTML = `
-                    <div class="hw-header"><div class="page-title">Домашние задания</div><div class="hw-tabs"><span class="active">Ближайшие</span><span>Прошедшие</span></div></div>
+                    <div class="hw-header"><div class="page-title">Домашние задания</div><div class="hw-tabs"><span class="active">Ближайшие</span><span>Прошедшие</span><button class="filter-btn" style="margin-left:10px;"><i class="fa-solid fa-sliders"></i></button></div></div>
                     <div class="hw-date-row">Среда, 09 декабря <span>Завтра</span></div>
                     <div id="hw-list"></div>
                 `;
@@ -464,21 +558,35 @@
                 Object.values(grouped).forEach(g => {
                     let tasksHtml = '';
                     g.tasks.forEach(t => {
-                        tasksHtml += `<div class="hw-task-row"><div class="hw-checkbox" onclick="event.stopPropagation(); this.classList.toggle('checked')"><i class="fa-solid fa-check"></i></div><div style="flex:1;"><div class="hw-task-text">${t.desc}</div>${t.material ? `<span class="hw-material">${t.material}</span>` : ''}</div></div>`;
+                        tasksHtml += `<div class="hw-task-row"><div class="hw-checkbox" onclick="event.stopPropagation(); this.classList.toggle('checked')"><i class="fa-solid fa-check"></i></div><div style="flex:1;"><div class="hw-task-text">${t.desc}</div>${t.material ? `<span class="hw-material">${t.material}</span>` : ''}</div><i class="fa-solid fa-chevron-right hw-arrow"></i></div>`;
                     });
                     list.innerHTML += `<div class="hw-card" onclick="openHwDetail('${g.subject}')"><div class="hw-card-left"><div class="hw-card-subject">${g.subject}</div><div class="hw-card-time">${g.time}</div></div><div class="hw-card-content">${tasksHtml}</div></div>`;
                 });
             } else if (tab === 'gr') {
                 sidebar.style.display = 'flex';
-                sidebar.innerHTML = `<div class="sidebar-header">ОЦЕНКИ</div><div class="sidebar-item active"><i class="fa-regular fa-star"></i> Текущие оценки</div>`;
-                content.innerHTML = `<div class="grades-top"><div class="page-title">Текущие оценки</div></div><div class="grades-list-card"><div class="grades-date-title">Сегодня</div><div id="grades-list"></div></div>`;
+                sidebar.innerHTML = `<div class="sidebar-header">ОЦЕНКИ <i class="fa-solid fa-bars"></i></div><div class="sidebar-item active"><i class="fa-regular fa-star"></i> Текущие оценки</div>`;
+                content.innerHTML = `
+                    <div class="grades-top"><div class="page-title">Текущие оценки</div><div class="grades-tabs"><span class="active">По дате</span><span>По предмету</span></div><div class="date-dropdown">07 дек – 13 дек <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></div><button class="filter-btn"><i class="fa-solid fa-sliders"></i></button></div>
+                    <div class="e-notebooks"><div class="e-notebooks-title"><i class="fa-solid fa-book" style="color: #FFC107;"></i> Электронные тетради <span class="badge-new">Новое</span></div><div class="e-notebooks-link">Перейти в Портфолио</div></div>
+                    <div class="grades-list-card"><div class="grades-date-title">Сегодня</div><div id="grades-list"></div></div>
+                `;
                 const list = document.getElementById('grades-list');
-                db.grades.forEach(g => list.innerHTML += `<div class="grade-item"><div class="grade-number">${g.value}</div><div class="grade-details"><div class="grade-subject">${g.subject}</div><div class="grade-desc">${g.desc}</div></div></div>`);
+                db.grades.forEach(g => list.innerHTML += `<div class="grade-item"><div class="grade-number">${g.value}</div><div class="grade-details"><div class="grade-subject">${g.subject}</div><div class="grade-desc">${g.desc}</div></div><i class="fa-solid fa-play grade-play"></i></div>`);
+            } else if (tab === 'gal') {
+                sidebar.style.display = 'none';
+                content.innerHTML = `<div class="schedule-wrapper"><div class="page-title" style="margin-bottom:20px;">Фотогалерея</div><div class="gallery-grid" id="gallery-grid"></div></div>`;
+                const grid = document.getElementById('gallery-grid');
+                if(!db.gallery || db.gallery.length === 0) {
+                    grid.innerHTML = '<div style="color:#888; padding: 20px;">Пока нет фотографий</div>';
+                } else {
+                    db.gallery.forEach(g => grid.innerHTML += `<div class="gallery-item"><img src="${g.url}" class="gallery-img" onerror="this.src='https://via.placeholder.com/200x150?text=Ошибка+загрузки'"><div class="gallery-caption">${g.caption}</div></div>`);
+                }
             }
         }
 
         function changeDay(dayId) { currentDay = dayId; switchTab('sch'); }
 
+        // --- ДЕТАЛЬНЫЙ ПРОСМОТР ДЗ ---
         function openHwDetail(subject) {
             const tasks = db.homework.filter(h => h.subject === subject);
             if(tasks.length === 0) return;
@@ -559,10 +667,23 @@
             document.getElementById('gr-value').value = '';
         }
 
+        function addGallery() {
+            const url = document.getElementById('gal-url').value;
+            const caption = document.getElementById('gal-caption').value;
+
+            if(!url) return alert("Вставь ссылку на картинку!");
+            db.gallery.unshift({ url, caption });
+            saveDB();
+            
+            document.getElementById('gal-url').value = '';
+            document.getElementById('gal-caption').value = '';
+        }
+
         function updateAdminLists() {
             document.getElementById('list-sch').innerHTML = '';
             document.getElementById('list-hw').innerHTML = '';
             document.getElementById('list-gr').innerHTML = '';
+            document.getElementById('list-gal').innerHTML = '';
 
             Object.keys(db.schedule).forEach(day => {
                 let dayName = ['Пн','Вт','Ср','Чт','Пт'][day];
@@ -576,11 +697,18 @@
             db.grades.forEach((g, index) => {
                 document.getElementById('list-gr').innerHTML += `<div class="admin-list-item"><span>${g.subject}: ${g.value}</span><i class="fa-solid fa-trash delete-icon" onclick="delGr(${index})"></i></div>`;
             });
+            if(db.gallery) {
+                db.gallery.forEach((g, index) => {
+                    document.getElementById('list-gal').innerHTML += `<div class="admin-list-item"><span>${g.caption || 'Без названия'}</span><i class="fa-solid fa-trash delete-icon" onclick="delGal(${index})"></i></div>`;
+                });
+            }
         }
 
+        // УДАЛЕНИЕ БЕЗ ПОДТВЕРЖДЕНИЯ
         function delSch(day, i) { db.schedule[day].splice(i, 1); saveDB(); }
         function delHw(i) { db.homework.splice(i, 1); saveDB(); }
         function delGr(i) { db.grades.splice(i, 1); saveDB(); }
+        function delGal(i) { db.gallery.splice(i, 1); saveDB(); }
     </script>
 </body>
 </html>
